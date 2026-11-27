@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { useToast } from "./ui/use-toast";
 import { Button } from "./ui/button";
 import { useRouter } from "next/navigation";
+import { config } from "@/data/config";
 import { z } from "zod";
 
 const formSchema = z.object({
@@ -51,7 +52,7 @@ const ContactForm = () => {
         body: JSON.stringify({ fullName, email, message }),
       });
       if (!res.ok) {
-        const data = await res.json();
+        const data = await res.json().catch(() => ({}));
         throw new Error(data.error || `Request failed (${res.status})`);
       }
       toast({
@@ -69,9 +70,13 @@ const ContactForm = () => {
         clearTimeout(timer);
       }, 1000);
     } catch (err) {
+      const msg =
+        err instanceof Error
+          ? err.message
+          : `Something went wrong! Please email ${config.email} directly.`;
       toast({
-        title: "Error",
-        description: "Something went wrong! Please try again.",
+        title: "Could not send via form",
+        description: msg,
         className: cn(
           "top-0 w-full flex justify-center fixed md:max-w-7xl md:top-4 md:right-4"
         ),
@@ -109,14 +114,18 @@ const ContactForm = () => {
       <div className="grid w-full gap-1.5 mb-4">
         <Label htmlFor="content">Your Message</Label>
         <Textarea
-          placeholder="Tell me about about your project,"
+          placeholder="Tell me about the role, team, or project..."
           id="content"
           value={message}
           onChange={(e) => { setMessage(e.target.value); setErrors((p) => ({ ...p, message: undefined })); }}
         />
         {errors.message && <p className="text-sm text-red-500">{errors.message}</p>}
         <p className="text-sm text-muted-foreground">
-          I&apos;ll never share your data with anyone else. Pinky promise!
+          Or email directly at{" "}
+          <a href={`mailto:${config.email}`} className="underline hover:text-foreground">
+            {config.email}
+          </a>
+          .
         </p>
       </div>
       <Button

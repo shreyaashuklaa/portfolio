@@ -196,7 +196,11 @@ export function createKeyboardScene(skills: readonly KeyboardSkill[], columns = 
 }
 
 export const resolveKeyboardAsset = async (asset: ChibiDocument["assets"][string]): Promise<string> =>
-  asset.name === "keycaps.glb" ? KEYBOARD_MODEL_URL : asset.name;
+  asset.name === "keycaps.glb"
+    ? KEYBOARD_MODEL_URL
+    : asset.name.startsWith("/assets/keyboard/logos/")
+      ? `${asset.name}?v=2`
+      : asset.name;
 
 /** Rasterized by the texture loader, then rendered on a scene mesh. */
 function descriptionArtwork(text: string): string {

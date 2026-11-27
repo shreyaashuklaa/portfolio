@@ -1,44 +1,53 @@
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+  "https://shreya-shukla-portfolio.vercel.app";
+
 const config = {
-  title: "Naresh Khatri | Full-Stack Developer",
+  title: "Shreya Shukla | AI/ML & Full-Stack Developer",
   description: {
-    long: "Explore the portfolio of Naresh, a full-stack developer and creative technologist specializing in interactive web experiences, 3D animations, and innovative projects. Discover my latest work, including Coding Ducks, The Booking Desk, Ghostchat, and more. Let's build something amazing together!",
+    long: "Explore the portfolio of Shreya Shukla — B.Tech CSE student at VIT (8.68 CGPA), SDE Intern at Infosys SpringBoard 6.0, building Agentic AI / LLM workflows (LangGraph, LangChain, RAG), Computer Vision systems (YOLOv8, PyTorch, OpenCV), Data pipelines, and scalable Full-Stack applications.",
     short:
-      "Discover the portfolio of Naresh, a full-stack developer creating interactive web experiences and innovative projects.",
+      "Portfolio of Shreya Shukla — AI/ML, Agentic LLM workflows, Computer Vision, and Full-Stack Engineering.",
   },
   keywords: [
-    "Naresh",
+    "Shreya Shukla",
     "portfolio",
-    "full-stack developer",
-    "creative technologist",
-    "web development",
-    "3D animations",
-    "interactive websites",
-    "Coding Ducks",
-    "The Booking Desk",
-    "Ghostchat",
-    "web design",
-    "GSAP",
+    "AI Engineer",
+    "Full-Stack Developer",
+    "SDE Intern",
+    "LangGraph",
+    "LangChain",
+    "Google ADK",
+    "RAG",
+    "PyTorch",
+    "YOLOv8",
+    "OpenCV",
+    "FastAPI",
     "React",
     "Next.js",
-    "Framer Motion",
+    "Python",
+    "Java",
+    "SQL",
+    "SwiftTrack",
+    "RankForge",
   ],
-  author: "Naresh Khatri",
-  email: "naresh.khatri2345@gmail.com",
-  site: "https://nareshkhatri.dev",
+  author: "Shreya Shukla",
+  email: "shreyashuklak91@gmail.com",
+  phone: "+91 8948120180",
+  location: "Bhopal, India",
+  site: siteUrl,
 
-  // for github stars button
-  githubUsername: "naresh-khatri",
-  githubRepo: "3d-portfolio",
+  // for github stars button in the header
+  githubUsername: "shreyaashuklaa",
+  githubRepo: "portfolio",
 
   get ogImg() {
     return this.site + "/assets/seo/og-image.png";
   },
   social: {
-    twitter: "https://x.com/nothotchaddi",
-    linkedin: "https://www.linkedin.com/in/naresh-khatri/",
-    instagram: "https://www.instagram.com/hotchaddi",
-    facebook: "https://www.facebook.com/HotChaddi/",
-    github: "https://github.com/Naresh-Khatri",
+    github: "https://github.com/shreyaashuklaa",
+    linkedin: "https://www.linkedin.com/in/shreya-shukla-50205b295/",
+    leetcode: "https://leetcode.com/u/k6Cwv0DU8m/",
   },
 };
 export { config };

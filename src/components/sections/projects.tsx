@@ -45,8 +45,6 @@ const ProjectCard = ({ project }: { project: Project }) => {
             onFocus={() => setIsHovered(true)}
             onBlur={() => setIsHovered(false)}
           >
-            {/* `src` can be any aspect ratio (tall pages pan, normal ones fit);
-                the wallpaper is an optional /assets/backgrounds/<id>.jpg. */}
             <ScrollingPreview
               src={project.src}
               alt={project.title}
@@ -141,7 +139,6 @@ const ProjectCard = ({ project }: { project: Project }) => {
               </motion.div>
             </div>
           </ScrollArea>
-
         </ResponsiveDialogContent>
       </ResponsiveDialog>
     </div>

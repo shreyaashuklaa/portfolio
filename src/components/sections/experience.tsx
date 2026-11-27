@@ -1,4 +1,10 @@
-import { EXPERIENCE, SkillNames, SKILLS } from "@/data/constants";
+import {
+  CERTIFICATIONS,
+  EDUCATION,
+  EXPERIENCE,
+  SkillNames,
+  SKILLS,
+} from "@/data/constants";
 import { SectionHeader } from "./section-header";
 import { Badge } from "../ui/badge";
 import { cn } from "@/lib/utils";
@@ -8,9 +14,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const ExperienceSection = () => {
   return (
-    <SectionWrapper
-      className="flex flex-col items-center justify-center min-h-[120vh] py-20"
-    >
+    <SectionWrapper className="flex flex-col items-center justify-center min-h-[120vh] py-20">
       <div className="w-full max-w-4xl px-4 md:px-8 mx-auto">
         <SectionHeader
           id="experience"
@@ -28,6 +32,68 @@ const ExperienceSection = () => {
               <ExperienceCard experience={exp} index={index} />
             </div>
           ))}
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.1, ease: "easeOut" }}
+            viewport={{ once: true, margin: "-50px" }}
+            className="relative grid grid-cols-1 md:grid-cols-2 gap-6"
+          >
+            <Card className="bg-card text-card-foreground border-border hover:border-primary/20 transition-colors duration-300 shadow-sm hover:shadow-md">
+              <CardHeader className="pb-3">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="space-y-1">
+                    <CardTitle className="text-xl font-bold tracking-tight">
+                      {EDUCATION.institution}
+                    </CardTitle>
+                    <div className="text-sm font-medium text-muted-foreground">
+                      {EDUCATION.degree}
+                    </div>
+                  </div>
+                  <span className="font-mono text-xs text-muted-foreground shrink-0">
+                    {EDUCATION.period}
+                  </span>
+                </div>
+              </CardHeader>
+              <CardContent className="space-y-3 text-sm text-muted-foreground">
+                <p>
+                  CGPA: <span className="text-foreground font-semibold">{EDUCATION.cgpa}</span> · {EDUCATION.location}
+                </p>
+                <p className="text-xs leading-relaxed">
+                  Data Structures &amp; Algorithms, OOP, DBMS, Machine Learning, and Deep Learning.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-card text-card-foreground border-border hover:border-primary/20 transition-colors duration-300 shadow-sm hover:shadow-md">
+              <CardHeader className="pb-3">
+                <CardTitle className="text-xl font-bold tracking-tight">
+                  Certifications
+                </CardTitle>
+                <div className="text-sm font-medium text-muted-foreground">
+                  Verified credentials
+                </div>
+              </CardHeader>
+              <CardContent>
+                <ul className="list-disc list-outside ml-4 space-y-1.5 text-sm text-muted-foreground">
+                  {CERTIFICATIONS.map((cert) => (
+                    <li key={cert.title}>
+                      <a
+                        href={cert.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-foreground/90 hover:text-primary underline-offset-4 hover:underline transition-colors"
+                      >
+                        {cert.title}
+                      </a>{" "}
+                      <span className="text-xs font-mono">({cert.issuer})</span>
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+          </motion.div>
         </div>
       </div>
     </SectionWrapper>
@@ -119,7 +185,7 @@ const ExperienceCard = ({
                   variant="outline"
                   className="gap-1.5 text-xs font-normal text-muted-foreground bg-secondary/30 border-transparent"
                 >
-                  {/* mono until card hover -> less noise across 10+ logos */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={skill.icon}
                     alt=""

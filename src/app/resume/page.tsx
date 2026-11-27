@@ -1,9 +1,9 @@
 import ResumeView from "./resume-view";
 
 export const metadata = {
-  title: "Résumé | Naresh Khatri",
+  title: "Résumé | Shreya Shukla",
   description:
-    "Résumé of Naresh Khatri — Senior Full-Stack Engineer. View online or download the PDF.",
+    "Résumé of Shreya Shukla — SDE Intern, AI/ML & Full-Stack Developer (VIT CSE). View online or download the PDF.",
 };
 
 export default function ResumePage() {
